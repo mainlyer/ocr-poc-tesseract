@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Tesseract" Version="5.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="native/linux-x64/libdl.so" />
+    <EmbeddedResource Include="native/linux-x64/libgomp.so" />
+    <EmbeddedResource Include="native/linux-x64/libjpeg.so" />
+    <EmbeddedResource Include="native/linux-x64/libpng.so" />
+    <EmbeddedResource Include="native/linux-x64/libtiff.so" />
+    <EmbeddedResource Include="native/linux-x64/libtesseract.so" />
+    <EmbeddedResource Include="native/linux-x64/libleptonica.so" />
+    <EmbeddedResource Include="assets/sample.png" />
+    <EmbeddedResource Include="tessdata/eng.traineddata" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="System.IO" />
+    <Using Include="System.Reflection" />
+    <Using Include="System.Runtime.InteropServices" />
+    <Using Include="Tesseract" />
+  </ItemGroup>
+
+</Project>
