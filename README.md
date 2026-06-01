@@ -64,6 +64,75 @@ Requirements:
 
 ---
 
+# Native Dependencies
+
+## System Libraries
+
+The following native libraries are the original runtime libraries provided by Azure Linux 3.0:
+
+- `libdl.so`
+- `libgomp.so`
+- `libjpeg.so`
+- `libpng.so`
+- `libtiff.so`
+
+These libraries were extracted directly from the Azure Linux 3.0 runtime environment.
+
+---
+
+## Compiled Libraries
+
+The following libraries were compiled manually from their official upstream repositories:
+
+| Library      | Version |
+|---------------|---------|
+| Tesseract     | 5.5.2   |
+| Leptonica     | 1.87.0  |
+
+Official repositories:
+
+- Tesseract:
+  - https://github.com/tesseract-ocr/tesseract
+- Leptonica:
+  - https://github.com/DanBloomberg/leptonica
+
+---
+
+## Important Versioning Note
+
+The current `Tesseract` NuGet package expects the following Linux library filenames:
+
+```text
+libleptonica-1.82.0.so
+libtesseract50.so
+```
+
+Even though newer versions were compiled (`Leptonica 1.87.0` and `Tesseract 5.5.2`), the extracted filenames must currently match the expectations of the NuGet package and `InteropDotNet`.
+
+Current extraction mapping:
+
+```csharp
+ExtractResource("libleptonica.so", "x64/libleptonica-1.82.0.so");
+ExtractResource("libtesseract.so", "x64/libtesseract50.so");
+```
+
+If a future update of the NuGet package requires newer native library filenames, the extraction targets must also be updated accordingly:
+
+```text
+lib[name][version].so
+```
+
+For example:
+
+```text
+libleptonica-1.87.0.so
+libtesseract55.so
+```
+
+The practical compatibility limit is determined by the versions that have been compiled and embedded into the application.
+
+---
+
 # Dev Container Support
 
 The project was validated inside a VS Code Dev Container using Azure Linux 3.0 as the development environment.
@@ -339,4 +408,3 @@ World!!
 # License
 
 This PoC is intended for testing and compatibility validation purposes.
-
