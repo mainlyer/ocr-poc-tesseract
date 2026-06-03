@@ -24,7 +24,7 @@ The PoC validates:
 
 ---
 
-# Architecture
+## Architecture
 
 The application embeds:
 
@@ -41,17 +41,16 @@ At runtime:
 
 ---
 
-# Requirements
+## Requirements
 
-## Windows
+### Windows
 
 - .NET 10 SDK
 
 No additional dependencies required.
 
----
 
-## Linux
+### Linux
 
 Tested on:
 
@@ -64,30 +63,31 @@ Requirements:
 
 ---
 
-# Native Dependencies
+## Native Dependencies
 
-## System Libraries
+### System Libraries
 
 The following native libraries are the original runtime libraries provided by Azure Linux 3.0:
 
-- `libdl.so`
-- `libgomp.so`
-- `libjpeg.so`
-- `libpng.so`
-- `libtiff.so`
+| Library      | Version  |
+|--------------|----------|
+| libdl        | 2.38.0   |
+| libgomp      | 13.2.0   |
+| libjpeg      | 3.0.0    |
+| libpng       | 1.6.58   |
+| libtiff      | 4.6.0    |
 
 These libraries were extracted directly from the Azure Linux 3.0 runtime environment.
 
----
 
-## Compiled Libraries
+### Compiled Libraries
 
-The following libraries were compiled manually from their official upstream repositories:
+The following libraries were compiled manually from their official upstream repositories with Azure Linux 3.0:
 
 | Library      | Version |
-|---------------|---------|
-| Tesseract     | 5.5.2   |
-| Leptonica     | 1.87.0  |
+|--------------|---------|
+| Tesseract    | 5.5.2   |
+| Leptonica    | 1.87.0  |
 
 Official repositories:
 
@@ -98,7 +98,7 @@ Official repositories:
 
 ---
 
-## Important Versioning Note
+### Important Versioning Note
 
 The current `Tesseract` NuGet package expects the following Linux library filenames:
 
@@ -133,7 +133,7 @@ The practical compatibility limit is determined by the versions that have been c
 
 ---
 
-# Dev Container Support
+## Dev Container Support
 
 The project was validated inside a VS Code Dev Container using Azure Linux 3.0 as the development environment.
 
@@ -164,9 +164,21 @@ Open the project in the container using:
 Dev Containers: Reopen in Container
 ```
 
+### Dev Containers on Windows / WSLg
+
+This project does not require Linux GUI support inside the Dev Container.
+
+If VS Code attempts to mount WSLg/Wayland sockets and the container fails to start, disable WSLg integration globally in VS Code:
+
+```json
+{
+  "dev.containers.enableWSLg": false
+}
+```
+
 ---
 
-# Project Structure
+## Project Structure
 
 ```text
 OCR/
@@ -188,11 +200,11 @@ OCR/
 
 ---
 
-# Embedded Resources
+## Embedded Resources
 
 The following assets are embedded into the assembly:
 
-## Native Libraries
+### Native Libraries
 
 - `libdl.so`
 - `libgomp.so`
@@ -202,17 +214,17 @@ The following assets are embedded into the assembly:
 - `libleptonica.so`
 - `libtesseract.so`
 
-## OCR Data
+### OCR Data
 
 - `eng.traineddata`
 
-## Sample Input
+### Sample Input
 
 - `sample.png`
 
 ---
 
-# csproj Configuration
+## csproj Configuration
 
 Example:
 
@@ -226,7 +238,7 @@ Example:
 
 ---
 
-# Running on Windows
+## Running on Windows
 
 ```bash
 dotnet run
@@ -241,7 +253,7 @@ World!!
 
 ---
 
-# Running on Linux
+## Running on Linux
 
 Linux requires `LD_LIBRARY_PATH` to be configured before the .NET process starts.
 
@@ -259,7 +271,7 @@ LD_LIBRARY_PATH=/app/x64 dotnet OCR.dll
 
 ---
 
-# Why LD_LIBRARY_PATH Is Required
+## Why LD_LIBRARY_PATH Is Required
 
 The NuGet package `Tesseract` uses `InteropDotNet`, which relies on Linux dynamic linking mechanisms (`dlopen`).
 
@@ -277,9 +289,9 @@ The environment variable must be defined externally.
 
 ---
 
-# Azure App Service Linux
+## Azure App Service Linux
 
-## App Settings
+### App Settings
 
 For Azure App Service Linux:
 
@@ -289,7 +301,7 @@ LD_LIBRARY_PATH=/home/site/wwwroot/x64
 
 ---
 
-## Azure CLI
+### Azure CLI
 
 ```bash
 az webapp config appsettings set \
@@ -300,7 +312,7 @@ az webapp config appsettings set \
 
 ---
 
-# Resource Extraction
+## Resource Extraction
 
 Embedded resources are extracted only if the destination file does not already exist or is empty.
 
@@ -312,7 +324,7 @@ Extraction process:
 
 ---
 
-# OCR Execution Flow
+## OCR Execution Flow
 
 1. Extract native libraries
 2. Extract `traineddata`
@@ -324,7 +336,7 @@ Extraction process:
 
 ---
 
-# Supported Languages
+## Supported Languages
 
 Currently included:
 
@@ -348,9 +360,9 @@ new TesseractEngine(path, "eng+spa", EngineMode.Default);
 
 ---
 
-# Important Technical Notes
+## Important Technical Notes
 
-## Linux Native Dependency Resolution
+### Linux Native Dependency Resolution
 
 Native dependency chains were resolved manually using:
 
@@ -368,7 +380,7 @@ Dependencies required:
 
 ---
 
-## InteropDotNet Behavior
+### InteropDotNet Behavior
 
 The Tesseract NuGet package uses `InteropDotNet`, which:
 
@@ -384,7 +396,7 @@ This required:
 
 ---
 
-# Validated Scenarios
+## Validated Scenarios
 
 Successfully validated:
 
@@ -396,7 +408,7 @@ Successfully validated:
 
 ---
 
-# Example Output
+## Example Output
 
 ```text
 Hello
@@ -405,6 +417,6 @@ World!!
 
 ---
 
-# License
+## License
 
 This PoC is intended for testing and compatibility validation purposes.
